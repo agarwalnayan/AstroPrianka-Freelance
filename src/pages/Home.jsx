@@ -1,0 +1,35 @@
+import {Link} from 'react-router-dom';import {ArrowRight,ShieldCheck,User,Heart,Smartphone,HeartHandshake as HandHeart} from 'lucide-react';
+import useMeta from '../components/seo';import Wa from '../components/Wa';import Wheel from '../components/Wheel';import Placeholder from '../components/Placeholder';
+import {services} from '../data/services';import {images} from '../data/site';
+const why=[[User,'Personalised consultations','Every session is shaped around you and your questions.'],[Heart,'Individual attention','One-to-one conversations, never a script.'],[ShieldCheck,'Respectful conversations','Your questions are approached with care and without judgement.'],[Smartphone,'Easy online consultation','Talk from wherever you are, through WhatsApp.'],[HandHeart,'Supportive and respectful','A kind, non-judgemental approach.']];
+const steps=[['Explore the services','Read about each consultation and choose what fits.'],['Connect through WhatsApp','Send Prianka a message with one tap.'],['Discuss and schedule directly','Talk through your consultation and agree a time together.']];
+export default function Home(){
+useMeta('AstroPrianka – Astrology, Tarot, Numerology & Energy Healing','Personal astrology, tarot, numerology and energy healing consultations with Prianka. Start a conversation on WhatsApp.');
+return <>
+<section className="relative overflow-hidden bg-gradient-to-b from-night via-night to-royal/60">
+<Wheel className="pointer-events-none absolute -right-40 -top-24 w-[620px] opacity-40 md:right-[-120px] md:w-[820px]"/>
+<div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-[1.2fr_1fr] md:py-28">
+<div className="rise"><h1 className="text-5xl leading-[1.05] md:text-7xl">Find clarity.<br/>Discover your path.<br/>Embrace your energy.</h1>
+<p className="mt-6 max-w-lg text-lg text-ivory/75">AstroPrianka offers personal astrology and spiritual consultations for people looking for perspective, self-awareness and a calmer way forward.</p>
+<div className="mt-9 flex flex-wrap gap-4"><Wa>Consult on WhatsApp</Wa><Link to="/services" className="inline-flex items-center gap-2 rounded-full border border-ivory/30 px-6 py-3 text-sm font-semibold hover:border-gold hover:text-gold">Explore services <ArrowRight size={16}/></Link></div></div>
+<Placeholder src={images.heroPortrait} alt="Portrait of Prianka" label="Hero portrait of Prianka (add in src/data/site.js)" className="mx-auto aspect-[4/5] w-full max-w-sm rounded-t-full"/></div></section>
+
+<section className="mx-auto max-w-3xl px-5 py-20 text-center"><h2 className="text-4xl">A conversation, not a prediction</h2>
+<p className="mt-5 text-lg leading-relaxed text-ivory/75">Prianka helps individuals explore clarity, self-awareness and personal growth through spiritual consultations. Her sessions are unhurried, respectful and built around what matters to you.</p>
+<Link to="/about" className="mt-6 inline-flex items-center gap-2 text-gold hover:underline">Read about Prianka <ArrowRight size={16}/></Link></section>
+
+<section className="bg-royal/30 py-20"><div className="mx-auto max-w-6xl px-5"><h2 className="text-4xl">Services</h2>
+<div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{services.map(s=>{const I=s.icon;return <article key={s.id} className="flex flex-col rounded-2xl border border-gold/20 bg-night/70 p-7 transition-colors hover:border-gold/60">
+<I className="text-gold" size={30}/><h3 className="mt-5 text-2xl">{s.title}</h3><p className="mt-3 flex-1 text-sm leading-relaxed text-ivory/70">{s.short}</p>
+<Link to={`/services#${s.id}`} className="mt-5 text-sm text-gold hover:underline">Learn more</Link><Wa k={s.key} variant="outline" className="mt-4">Consult</Wa></article>})}</div></div></section>
+
+<section className="mx-auto max-w-6xl px-5 py-20"><h2 className="text-4xl">Why choose AstroPrianka</h2>
+<div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">{why.map(([I,t,d])=><div key={t} className="flex gap-4"><I className="mt-1 shrink-0 text-gold" size={24}/><div><h3 className="text-xl">{t}</h3><p className="mt-1 text-sm text-ivory/65">{d}</p></div></div>)}</div></section>
+
+<section className="bg-royal/30 py-20"><div className="mx-auto max-w-6xl px-5"><h2 className="text-4xl">How it works</h2>
+<ol className="mt-10 grid gap-8 md:grid-cols-3">{steps.map(([t,d],i)=><li key={t} className="border-t border-gold/40 pt-5"><span className="font-serif text-3xl text-gold">{i+1}</span><h3 className="mt-2 text-2xl">{t}</h3><p className="mt-2 text-sm text-ivory/70">{d}</p></li>)}</ol></div></section>
+
+
+
+<section className="relative overflow-hidden bg-royal py-24 text-center"><Wheel className="absolute left-1/2 top-1/2 w-[700px] -translate-x-1/2 -translate-y-1/2 opacity-15"/>
+<div className="relative px-5"><h2 className="mx-auto max-w-2xl text-4xl md:text-5xl">Your journey towards clarity begins with a conversation.</h2><Wa className="mt-9">Start a conversation on WhatsApp</Wa></div></section></>}
