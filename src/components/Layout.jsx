@@ -19,7 +19,7 @@ return <>
 {nav.map(n=><Link key={n.label} to={n.to} className="text-night/90">{n.label}</Link>)}<Wa>Consult on WhatsApp</Wa></nav>}
 </header>
 <main id="main"><Outlet/></main>
-<footer className="border-t border-gold/15 bg-[#F0DCA8]"><div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-4">
+<footer className="border-t border-gold/15 bg-dawn/40"><div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-4">
 <div><Brand/><p className="mt-3 text-sm text-night/60">Personal astrology and spiritual consultations.</p></div>
 <div><h3 className="text-lg text-golddeep">Explore</h3><ul className="mt-3 space-y-2 text-sm text-night/70">{nav.map(n=><li key={n.label}><Link to={n.to} className="hover:text-golddeep">{n.label}</Link></li>)}</ul></div>
 <div><h3 className="text-lg text-golddeep">Services</h3><ul className="mt-3 space-y-2 text-sm text-night/70">{services.map(s=><li key={s.id}><Link to={`/services#${s.id}`} className="hover:text-golddeep">{s.title}</Link></li>)}</ul></div>
