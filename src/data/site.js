@@ -11,4 +11,4 @@ numerology:'Hello Prianka, I would like to know more about Numerology consultati
 healing:'Hello Prianka, I am interested in Energy Healing. Could you please share more details?'};
 export const waLink=(k='general')=>`${contact.wa}?text=${encodeURIComponent(messages[k]||messages.general)}`;
 // Images: drop real files in /public and set the paths. null shows a labelled placeholder.
-export const images={profile:null,heroPortrait:'/prianka-portrait.jpg',banner:null};
+export const images={profile:'/prianka-profile.jpg',heroPortrait:'/prianka-portrait.jpg',banner:null};
