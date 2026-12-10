@@ -7,12 +7,11 @@ export default function Home(){
 useMeta('AstroPrianka – Astrology, Tarot, Numerology & Energy Healing','Personal astrology, tarot, numerology and energy healing consultations with Prianka. Start a conversation on WhatsApp.');
 return <>
 <section className="relative overflow-hidden bg-gradient-to-b from-gold via-gold to-dawn">
-<Wheel className="pointer-events-none absolute -right-40 -top-24 w-[620px] opacity-40 md:right-[-120px] md:w-[820px]"/>
-<div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-[1.2fr_1fr] md:py-28">
+<div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-[1.2fr_1fr] md:py-28 z-10">
 <div className="rise"><h1 className="text-5xl leading-[1.05] md:text-7xl">Find clarity.<br/>Discover your path.<br/>Embrace your energy.</h1>
 <p className="mt-6 max-w-lg text-lg text-night/75">AstroPrianka offers personal astrology and spiritual consultations for people looking for perspective, self-awareness and a calmer way forward.</p>
 <div className="mt-9 flex flex-wrap gap-4"><Wa variant="invert">Consult on WhatsApp</Wa><Link to="/services" className="inline-flex items-center gap-2 rounded-full border border-night/40 px-6 py-3 text-sm font-semibold hover:border-night">Explore services <ArrowRight size={16}/></Link></div></div>
-<Placeholder src={images.heroPortrait} alt="Portrait of Prianka" label="Hero portrait of Prianka (add in src/data/site.js)" className="mx-auto aspect-[4/5] w-full max-w-sm rounded-t-full"/></div></section>
+<div className="relative mx-auto aspect-[4/5] w-full max-w-sm"><Wheel className="absolute -right-32 -top-32 w-[120%] opacity-80"/><Placeholder src={images.heroPortrait} alt="Portrait of Prianka" label="Hero portrait of Prianka (add in src/data/site.js)" className="w-full h-full rounded-t-full relative z-10"/></div></div></section>
 
 <section className="mx-auto max-w-3xl px-5 py-20 text-center"><h2 className="text-4xl">A conversation, not a prediction</h2>
 <p className="mt-5 text-lg leading-relaxed text-night/75">Prianka helps individuals explore clarity, self-awareness and personal growth through spiritual consultations. Her sessions are unhurried, respectful and built around what matters to you.</p>
@@ -31,5 +30,5 @@ return <>
 
 
 
-<section className="relative overflow-hidden bg-dawn py-24 text-center"><Wheel className="absolute left-1/2 top-1/2 w-[700px] -translate-x-1/2 -translate-y-1/2 opacity-15"/>
-<div className="relative px-5"><h2 className="mx-auto max-w-2xl text-4xl md:text-5xl">Your journey towards clarity begins with a conversation.</h2><Wa className="mt-9">Start a conversation on WhatsApp</Wa></div></section></>}
+<section className="relative overflow-hidden bg-dawn py-24 text-center"><Wheel className="absolute left-1/2 top-1/2 w-[600px] -translate-x-1/2 -translate-y-1/2 -z-10"/>
+<div className="relative px-5 z-10"><h2 className="mx-auto max-w-2xl text-4xl md:text-5xl">Your journey towards clarity begins with a conversation.</h2><Wa className="mt-9">Start a conversation on WhatsApp</Wa></div></section></>}

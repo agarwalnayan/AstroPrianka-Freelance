@@ -1,13 +1,32 @@
-// Decorative zodiac wheel: 12 sign glyphs on a slowly rotating ring.
-const signs=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+// Zodiac wheel: 12 segments with names + symbols, theme colors (purple + gold), white outlines, scattered stars.
+const signs=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const symbols=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const stars=Array.from({length:40},()=>({x:Math.random()*400,y:Math.random()*400,r:0.5+Math.random()*1.5,opacity:0.5+Math.random()*0.5}));
 export default function Wheel({className=''}){
-const t=[...Array(72).keys()];
 const p=(r,d)=>[200+r*Math.cos(d*Math.PI/180),200+r*Math.sin(d*Math.PI/180)];
-return <svg viewBox="0 0 400 400" className={className} aria-hidden="true" fill="none" stroke="#8A6D00">
+return <svg viewBox="0 0 400 400" className={className} aria-hidden="true">
 <g className="wheel">
-<circle cx="200" cy="200" r="190" strokeOpacity=".5"/><circle cx="200" cy="200" r="150" strokeOpacity=".35"/><circle cx="200" cy="200" r="100" strokeOpacity=".25"/>
-{t.map(i=>{const[x1,y1]=p(190,i*5),[x2,y2]=p(i%6?182:174,i*5);return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} strokeOpacity=".5"/>})}
-{signs.map((s,i)=>{const[x,y]=p(170,i*30-90);return <text key={s} x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="34" fontFamily="'Noto Sans Symbols 2', 'Segoe UI Symbol', Georgia, serif" fill="#8A6D00" stroke="none" opacity=".85">{s}</text>})}
+{/* Purple background matching theme */}
+<circle cx="200" cy="200" r="195" fill="#4C1D95" opacity="0.95"/>
+{/* Scattered stars */}
+{stars.map((s,i)=><circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#FFDF00" opacity={s.opacity}/>)}
+{/* Outer ring in gold */}
+<circle cx="200" cy="200" r="190" fill="none" stroke="#FFDF00" strokeWidth="2"/>
+{/* 12 segments alternating purple shades */}
+{signs.map((name,i)=>{
+const angle=i*30-90;
+const angleNext=(i+1)*30-90;
+const[x1,y1]=p(180,angle),[x2,y2]=p(50,angle);
+const[x3,y3]=p(50,angleNext),[x4,y4]=p(180,angleNext);
+const cx=200+115*Math.cos((angle+angleNext)/2*Math.PI/180);
+const cy=200+115*Math.sin((angle+angleNext)/2*Math.PI/180);
+return <g key={name}>
+<path d={`M${x1} ${y1}L${x2} ${y2}L${x3} ${y3}L${x4} ${y4}Z`} fill={i%2===0?'#5B21B6':'#4C1D95'} stroke="#FFDF00" strokeWidth="1"/>
+<text x={cx} y={cy-12} textAnchor="middle" dominantBaseline="central" fontSize="14" fontFamily="'Noto Sans Symbols 2', Georgia, serif" fill="#FFDF00" stroke="none">{symbols[i]}</text>
+<text x={cx} y={cy+10} textAnchor="middle" dominantBaseline="central" fontSize="9" fontFamily="Hanken Grotesk, sans-serif" fill="#FFDF00" stroke="none" fontWeight="500">{name}</text>
+</g>})}
+{/* Inner circle */}
+<circle cx="200" cy="200" r="45" fill="#6D28D9"/>
+<circle cx="200" cy="200" r="45" fill="none" stroke="#FFDF00" strokeWidth="1.5"/>
 </g>
-<path d="M214 168a36 36 0 1 0 18 54 29 29 0 0 1-18-54z" fill="#8A6D00" stroke="none" opacity=".9"/>
 </svg>}
