@@ -1,5 +1,5 @@
 // Edit contact details, navigation and social links here.
-export const contact={name:'AstroPrianka',phone:'+91 62913 45552',tel:'tel:+916291345552',wa:'https://wa.me/916291345552'};
+export const contact={name:'ॐ AstroPrianka',phone:'+91 62913 45552',tel:'tel:+916291345552',wa:'https://wa.me/916291345552'};
 export const nav=[{label:'Home',to:'/'},{label:'About',to:'/about'},{label:'Services',to:'/services'},{label:'Contact',to:'/contact'}];
 // Replace '' with real profile URLs. Empty entries render as "coming soon".
 export const socials=[{name:'Instagram',url:''},{name:'Facebook',url:'https://www.facebook.com/share/18oMWv7A5M/'},{name:'YouTube',url:''}];

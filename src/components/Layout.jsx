@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';import {Link,NavLink,Outlet,useLocation} from 'react-router-dom';
 import {Menu,X,MessageCircle,Phone} from 'lucide-react';
 import {nav,contact,socials,waLink} from '../data/site';import {services} from '../data/services';import Wa from './Wa';
-function Brand(){return <Link to="/" className="font-serif text-2xl font-semibold text-night">Astro<span className="text-golddeep">Prianka</span></Link>}
+function Brand(){return <Link to="/" className="font-serif text-2xl font-semibold text-night"><span aria-hidden="true" className="text-golddeep">ॐ </span>Astro<span className="text-golddeep">Prianka</span></Link>}
 export default function Layout(){
 const [open,setOpen]=useState(false);const {pathname,hash}=useLocation();
 useEffect(()=>{setOpen(false);if(hash){setTimeout(()=>document.querySelector(hash)?.scrollIntoView(),50)}else window.scrollTo(0,0)},[pathname,hash]);
